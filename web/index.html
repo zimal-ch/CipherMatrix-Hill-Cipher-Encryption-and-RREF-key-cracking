@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CipherMatrix: Hill Cipher Lab</title>
+<meta name="claude:search" content="A Hill cipher lab for learning linear algebra. Encrypt and decrypt text with a 2x2 or 3x3 key matrix, see the working step by step, recover a key with row reduction mod 26, and compare letter frequencies. Dark dashboard style.">
+<link rel="stylesheet" href="style.css"></head><body><main>
+<h1>CipherMatrix</h1><p>Hill cipher lab. Linear Algebra project, PAF-IAST Haripur.</p>
+<nav></nav>
+<section class="on">
+<div class="row"><select id="size"><option value="2">2 × 2 key</option><option value="3" selected>3 × 3 key</option></select>
+<button id="valid">Load valid key</button><button id="broken">Load broken key</button><button id="rand">Random valid key</button></div>
+<div id="grid"></div><div class="box"><pre id="diag"></pre></div>
+<textarea id="msg" rows="3" aria-label="Message">LINEAR ALGEBRA AT PAF IAST HARIPUR</textarea>
+<div class="row"><button class="go" id="enc">Encrypt</button><button class="go" id="dec">Decrypt</button><button id="swap">Move result to input</button></div>
+<div class="box"><pre id="out">Press Encrypt to begin.</pre></div>
+</section>
+<section><p>Working for the first block of your last Encrypt or Decrypt.</p><div class="box"><pre id="hand">Encrypt something in the first tab.</pre></div></section>
+<section><p>Enter matching plaintext and ciphertext, starting at a block boundary. The key size is the one chosen in the first tab. More letters give a better chance of success.</p>
+<label>Known plaintext<textarea id="kp" rows="2"></textarea></label><label>Matching ciphertext<textarea id="kc" rows="2"></textarea></label>
+<label>Full intercepted message<textarea id="full" rows="2"></textarea></label>
+<div class="row"><button id="fill">Use last encryption</button><button class="go" id="crack">Crack key with RREF</button></div><div class="box"><pre id="hack">No attack run yet.</pre></div></section>
+<section><p>Blue is plaintext, green is ciphertext, from your last encryption. Longer messages show the effect better.</p><div class="box"><div id="chart"></div></div></section>
+</main>
+<script src="script.js"></script></body></html>
+
